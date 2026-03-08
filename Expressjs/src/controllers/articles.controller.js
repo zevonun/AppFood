@@ -7,5 +7,3 @@ export const articlesController = {
          response.json(result);
     }
 };
-
-
