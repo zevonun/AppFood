@@ -15,4 +15,11 @@ authRouter.post("/refresh-token", authController.refreshToken)
 // passport sẽ được kích hoạt và chuyển người dùng tới trang chọn tài khoản (gmail) và đồng scope mà mình đã yêu cầu
 authRouter.get("/google", passport.authenticate("google", { scope: ["profile", "email"] }));
 
+authRouter.get("/google/callback",
+    passport.authenticate('google', { failureRedirect: '/login' }),
+    function (req, res) {
+        // Successful authentication, redirect home.
+        res.redirect('/');
+    });
+
 export default authRouter;
