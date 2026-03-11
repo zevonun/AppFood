@@ -16,10 +16,11 @@ authRouter.post("/refresh-token", authController.refreshToken)
 authRouter.get("/google", passport.authenticate("google", { scope: ["profile", "email"] }));
 
 authRouter.get("/google/callback",
-    passport.authenticate('google', { failureRedirect: '/login' }),
+    passport.authenticate("google", { failureRedirect: "/login", session: false }),
     function (req, res) {
+        console.log("đăng nhập thành công", req.user);
         // Successful authentication, redirect home.
-        res.redirect('/');
+        // res.redirect("/");
     });
 
 export default authRouter;
