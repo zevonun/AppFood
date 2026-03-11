@@ -1,6 +1,10 @@
 import express from "express";
 import rootRouter from "./src/routers/root.router.js";
 import cors from "cors";
+import cookieParser from "cookie-parser";
+import { logApi } from "./src/common/middlewares/log-api.middleware.js";
+import { appError } from "./src/common/helpers/app-err.helper.js";
+import { initLoginGooglePassport } from "./src/common/passport/login-google.passport.js";
 
 
 const app = express();
@@ -14,20 +18,17 @@ const app = express();
 //     next();
 // });
 app.use(cors({ origin: "http://localhost:3000" }));
-app.use(express.json());
 
-app.get("", (request, response, next) => {
-    response.json("Hello world");
-});
+// để lấy được body 
+app.use(express.json());
+// để lấy được cookie
+app.use(cookieParser());
+app.use(logApi);
+initLoginGooglePassport();
+
 
 app.use("/api", rootRouter);
-app.use((err, req, res, next) => {
-    console.log("mid đặc biệt bắt lỗi", err.message);
-    res.status(500).json({
-        message: "Internal Server Error",
-        error: err.message
-    });
-});
+app.use(appError);
 
 const PORT = 3069;
 app.listen(PORT, () => {
