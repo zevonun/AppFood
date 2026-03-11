@@ -35,4 +35,11 @@ export const authController = {
 
       res.status(response.statusCode).json(response);
    },
+   async googleCallback(req, res, next) {
+
+      res.cookie("accessToken", req.user.accessToken);
+      res.cookie("refreshToken", req.user.refreshToken);
+
+      res.redirect("http://localhost:3000/login-callback");
+   },
 };
